@@ -19,15 +19,3 @@ spec:
           image: nginx:latest
           ports:
             - containerPort: 80
-          env:
-            - name: POD_NAME
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.name
-          command:
-            - /bin/sh
-          args:
-            - -c
-            - |
-              echo "Pod Name: $POD_NAME" > /usr/share/nginx/html/index.html
-              nginx -g "daemon off;"
